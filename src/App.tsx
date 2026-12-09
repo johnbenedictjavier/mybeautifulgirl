@@ -1,12 +1,14 @@
 import {
   type CSSProperties,
   type FormEvent,
+  type RefObject,
   useEffect,
   useRef,
   useState,
 } from 'react';
 
 const PASSWORD = '07230201';
+const MUSIC_SRC = '/audio/love-is-a-stillness.mp3';
 
 type Photo = {
   src: string;
@@ -67,34 +69,112 @@ const letters: Letter[] = [
     id: 'one',
     number: '01',
     title: 'Open when you need a smile',
-    subtitle: 'a tiny reminder',
+    subtitle: 'for my unkabogabol lady',
     body: [
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sit amet justo id nibh posuere consequat. Curabitur vitae sem eu neque malesuada posuere a vel erat.',
-      'Praesent quis mi eget eros tincidunt volutpat. Sed non sem id risus posuere bibendum. Suspendisse potenti. Aenean a nisl sed justo commodo luctus.',
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. You make ordinary moments feel like the kind I want to keep forever.',
+      `Hi, my may unkabogabol lady!`,
+      `First of all, I hope you're smiling right now, kahit konti lang. I just want to remind you how much I love your smile and how much I love seeing you happy. I don't know if you realize it, but your smile is one of my favorite things in this world. I love your positivity, the way you see things, and even the little things you do that make you who you are.`,
+      `I want you to know that I love you exactly the way you are. Even on days when you find yourself getting annoyed at everyone, when people mistreat you, when things don't go your way, or when you're having those moments of panic, I still love you. I love how you handle things, even when I know it's not always easy. You don't have to pretend to be okay all the time just to make things look fine.`,
+      `And please, don't ever think that you have to change yourself just to be loved. You don't need to be the happiest person in the room, the most understanding person, or someone who always has the right words to say. You are allowed to have bad days, to get annoyed, to feel tired, and to be imperfect. I love you beyond those things.`,
+      `I also want you to remember that you don't have to carry everything by yourself. If the world becomes too heavy, you can share some of that weight with me. HAHAHA. Sa lahat ng problema mo sa buhay, hindi pwedeng ikaw lamang ang lumalaban kung pwede namang mag-share. I'm always willing to listen, even if all you need is someone who will sit beside you without saying anything.`,
+      `And if today isn't a good day, I hope this letter reminds you that there is someone who genuinely wants to see you smile again. Someone who is proud of you, appreciates you, and chooses you even on your not-so-good days.`,
+      `So smile for me, okay? Not because you have to, but because I hope you find even the smallest reason to be happy today.`,
+      `I love you, my lady. Always remember that.`,
     ],
   },
   {
     id: 'two',
     number: '02',
     title: 'Open when the day feels long',
-    subtitle: 'a soft place to land',
+    subtitle: 'no pressure, no rush',
     body: [
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam porttitor, nibh sit amet efficitur aliquam, justo augue faucibus ex, vitae suscipit ipsum sem eu nunc.',
-      'Morbi bibendum, est sed porta pellentesque, mi enim commodo sem, a posuere nisl mauris vel augue. Take a deep breath. You are doing better than you think.',
-      'Sed at lectus a erat malesuada pretium. Lorem ipsum dolor sit amet, consectetur adipiscing elit. There is always a little light waiting for you.',
+      `Hello, Rose!`,
+      `How was your day? Was it exhausting? Did something happen? Or maybe it's just one of those days when you don't feel like talking to anyone? Whatever it is, I hope you're giving yourself enough time to breathe.`,
+      `I know there are times when your choice is not to talk to anyone because you simply don't have the mood or energy to entertain conversations. And that's completely okay. You don't have to force yourself to reply, explain everything, or pretend that you're in the mood when you're not. It's your life, your time, and your feelings. I respect that.`,
+      `But I want you to know something: even when you don't talk to me, I'm still here. Kahit hindi mo ako kausapin, naghihintay lang ako. Not because I'm expecting you to reply immediately, but because I want you to know that you have someone who will still be around when you're ready.`,
+      `I understand that everything comes with a reason, and I know that sometimes you just need your own space to figure things out. I won't force you to share everything with me. But please, don't ever feel like you have to handle everything alone. You can always come to me, whether you want to talk, cry, rant, laugh, or just have someone accompany you.`,
+      `And whenever you feel like going outside, remember that you always have someone willing to go with you. Kung wala kang makakasama, I'm ready para ihain ang buo kong kamay at balikat HAHAHA. Kahit simpleng gala lang, kain sa labas, tambay, or random lakad, I'm always up for it as long as I get to spend time with you.`,
+      `I know not every day will be easy. There will be days when people disappoint you, when everything feels overwhelming, and when you just want the day to end. But I hope you never forget that you don't have to face every difficult moment alone.`,
+      `If the day feels too long, take a rest. If everything feels too much, pause. You don't have to figure everything out today. One step at a time, okay?`,
+      `And if you ever need someone, you know where to find me.`,
+      `I'm here, love, este Rose. No pressure, no rush. Just me, waiting for you whenever you're ready.`,
     ],
   },
   {
     id: 'three',
     number: '03',
     title: 'Open when you wonder',
-    subtitle: 'the important question',
+    subtitle: 'the answer is still you',
     body: [
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vitae nunc ac justo euismod feugiat. In hac habitasse platea dictumst.',
-      'Aliquam erat volutpat. Cras consequat, ipsum sed dignissim pharetra, lacus nulla bibendum lacus, sed tincidunt justo justo vel purus.',
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. And if you are wondering what I am trying to say, the answer is waiting at the end of this little story.',
+      `Hi, Rose!`,
+      `I don't know what you're wondering about right now. Maybe you're wondering how much I love you, why I chose you, what makes you special to me, or maybe you're simply thinking about how we ended up here. So let me take this opportunity to remind you.`,
+      `I love you. And I love the way you are.`,
+      `I love how you trust me, especially whenever you're outside and something makes you uncomfortable. I appreciate how you choose to message me when you feel unsafe or when something doesn't feel right. It means a lot to me that you trust me enough to share those moments. I hope you know that I'll always take that seriously. Your safety and comfort matter to me.`,
+      `I also love that even with our misunderstandings, we still have something worth holding on to. We may not always understand each other, and there may be times when we don't see things the same way, but those things don't change how much I appreciate having you in my life.`,
+      `Sometimes I look back at how we met, and I can't help but smile. We didn't meet through some online platform or dating application. We met at school, through random encounters, random sites, and unexpected moments. Sa tindahan, sa canteen, sa hagdan, and almost everywhere. It's funny how destiny works sometimes. You don't really know when or where you'll meet someone who will eventually become this important to you.`,
+      `And I'm genuinely happy that we developed something like this. Something I can be proud of, even just by myself. You somehow added confidence to me because I realized that I could actually meet someone like you. Someone who is more than I could have asked for. Someone I genuinely appreciate, admire, and want to keep knowing even more.`,
+      `I want you to know that I don't just love you when things are going well. I love you when you're happy, when you're annoyed, when you're quiet, when you're overwhelmed, and even when you don't know what you're feeling. You don't have to be a perfect version of yourself for me to keep choosing you.`,
+      `And if there's one thing I want you to remember, it's this:`,
+      `Kung hindi man maging okay ang isang araw sa'yo, tandaan mong maraming tao ang kayang ituring kang mundo nila. At isa ako roon.`,
+      `I want to be someone you can lean on whenever things don't go your way. Someone you can run to without being afraid of being judged. Someone who will listen even when your stories don't make sense, someone who will accompany you even when there's no particular destination, and someone who will remind you that you're never alone.`,
+      `I don't know what the future holds for us, but I know that I'm grateful for every random encounter, every conversation, every laugh, every misunderstanding we get through, and every little memory we're creating.`,
+      `Thank you for trusting me. Thank you for letting me be part of your life. And thank you for being you.`,
+      `If you ever wonder whether you're loved, I hope you remember this letter.`,
+      `I love you, not just for the good things you bring into my life, but for the person you are. And I hope I get to keep reminding you of that, again and again.`,
+      `Labet, my unkabogabol lady. ❤️`,
     ],
+  },
+];
+
+type Favorite = {
+  kicker: string;
+  title: string;
+  note: string;
+  symbol: string;
+  className: string;
+};
+
+const favorites: Favorite[] = [
+  {
+    kicker: 'favorite color',
+    title: 'sunny yellow',
+    note: 'a little bit of sunshine, just like you',
+    symbol: '✦',
+    className: 'favorite-card--yellow',
+  },
+  {
+    kicker: 'favorite ice cream',
+    title: 'avocado / cookies & cream',
+    note: 'two perfect kinds of sweet',
+    symbol: '◒',
+    className: 'favorite-card--ice-cream',
+  },
+  {
+    kicker: 'favorite places',
+    title: 'picnics + buildings',
+    note: 'soft blankets and tall city stories',
+    symbol: '⌂',
+    className: 'favorite-card--places',
+  },
+  {
+    kicker: 'favorite rides',
+    title: 'pastel Jimny / Raptor',
+    note: 'tiny adventure or big adventure',
+    symbol: 'J',
+    className: 'favorite-card--rides',
+  },
+  {
+    kicker: 'favorite merienda',
+    title: 'shawarma / quesadilla',
+    note: 'the answer is always something delicious',
+    symbol: '＋',
+    className: 'favorite-card--snacks',
+  },
+  {
+    kicker: 'favorite milk tea',
+    title: 'wintermelon',
+    note: 'one sweet little sip at a time',
+    symbol: '◌',
+    className: 'favorite-card--tea',
   },
 ];
 
@@ -227,6 +307,99 @@ function PasswordGate({
   );
 }
 
+function MusicPlayer({
+  audioRef,
+  available,
+  playing,
+  unlocked,
+  muted,
+  onAvailableChange,
+  onPlayingChange,
+  onMutedChange,
+}: {
+  audioRef: RefObject<HTMLAudioElement | null>;
+  available: boolean;
+  playing: boolean;
+  unlocked: boolean;
+  muted: boolean;
+  onAvailableChange: (available: boolean) => void;
+  onPlayingChange: (playing: boolean) => void;
+  onMutedChange: (muted: boolean) => void;
+}) {
+  const togglePlayback = () => {
+    const audio = audioRef.current;
+    if (!audio || !available) return;
+
+    if (audio.paused) {
+      void audio.play().catch(() => onPlayingChange(false));
+    } else {
+      audio.pause();
+    }
+  };
+
+  const toggleMute = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const nextMuted = !audio.muted;
+    audio.muted = nextMuted;
+    onMutedChange(nextMuted);
+  };
+
+  return (
+    <>
+      <audio
+        ref={audioRef}
+        loop
+        preload="auto"
+        src={MUSIC_SRC}
+        onCanPlay={() => onAvailableChange(true)}
+        onError={() => {
+          onAvailableChange(false);
+          onPlayingChange(false);
+        }}
+        onPause={() => onPlayingChange(false)}
+        onPlay={() => onPlayingChange(true)}
+      />
+      {unlocked && (
+        <div className={`music-player ${available ? '' : 'music-player--missing'} ${playing ? 'is-playing' : ''}`}>
+          <span className="music-player__vinyl" aria-hidden="true">
+            <span />
+          </span>
+          <div className="music-player__copy">
+            <span className="music-player__eyebrow">
+              {available ? 'now playing' : 'music waiting'}
+            </span>
+            <strong>{available ? 'Love Is a Stillness' : 'add the song file'}</strong>
+            <small>{available ? 'Sam Smith · for Rose' : 'public/audio/love-is-a-stillness.mp3'}</small>
+          </div>
+          {available ? (
+            <>
+              <button
+                className="music-player__button"
+                type="button"
+                onClick={togglePlayback}
+                aria-label={playing ? 'Pause music' : 'Play music'}
+              >
+                {playing ? 'Ⅱ' : '▶'}
+              </button>
+              <button
+                className="music-player__mute"
+                type="button"
+                onClick={toggleMute}
+                aria-label={muted ? 'Unmute music' : 'Mute music'}
+              >
+                {muted ? 'unmute' : 'mute'}
+              </button>
+            </>
+          ) : (
+            <span className="music-player__missing-mark" aria-hidden="true">♡</span>
+          )}
+        </div>
+      )}
+    </>
+  );
+}
+
 function SiteNavigation({ activeSection }: { activeSection: string }) {
   return (
     <header className="site-navigation">
@@ -349,6 +522,8 @@ function MemoriesSection({
           ))}
         </div>
 
+        <FavoritesRibbon />
+
         <div className="section-bottom-note">
           <HeartIcon />
           <span>and this is only the beginning</span>
@@ -356,6 +531,32 @@ function MemoriesSection({
         </div>
       </div>
     </section>
+  );
+}
+
+function FavoritesRibbon() {
+  return (
+    <div className="favorites-ribbon">
+      <div className="favorites-ribbon__heading">
+        <p className="eyebrow">the little details</p>
+        <h3>Things that feel<br /><em>like you.</em></h3>
+        <p>
+          A tiny scrapbook of the things I know make your world a little brighter.
+        </p>
+      </div>
+      <div className="favorite-cards">
+        {favorites.map((favorite) => (
+          <article className={`favorite-card ${favorite.className}`} key={favorite.kicker}>
+            <div className="favorite-card__visual" aria-hidden="true">
+              <span>{favorite.symbol}</span>
+            </div>
+            <p>{favorite.kicker}</p>
+            <h4>{favorite.title}</h4>
+            <span>{favorite.note}</span>
+          </article>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -727,6 +928,10 @@ function App() {
   const [activeSection, setActiveSection] = useState('top');
   const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
   const [selectedLetter, setSelectedLetter] = useState<Letter | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const [musicAvailable, setMusicAvailable] = useState(true);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicMuted, setMusicMuted] = useState(false);
 
   useEffect(() => {
     if (!unlocked) return undefined;
@@ -780,6 +985,10 @@ function App() {
 
     setPasswordError(false);
     setUnlocking(true);
+    if (audioRef.current) {
+      audioRef.current.volume = 0.34;
+      void audioRef.current.play().catch(() => setMusicPlaying(false));
+    }
     window.setTimeout(() => {
       setUnlocked(true);
       setUnlocking(false);
@@ -787,24 +996,7 @@ function App() {
     }, 1250);
   };
 
-  if (!unlocked) {
-    return (
-      <PasswordGate
-        error={passwordError}
-        onSubmit={handlePasswordSubmit}
-        password={password}
-        setPassword={(value) => {
-          setPassword(value);
-          setPasswordError(false);
-        }}
-        setShowPassword={setShowPassword}
-        showPassword={showPassword}
-        unlocking={unlocking}
-      />
-    );
-  }
-
-  return (
+  const story = unlocked ? (
     <div className="app-shell">
       <SiteNavigation activeSection={activeSection} />
       <main>
@@ -817,6 +1009,35 @@ function App() {
       <PhotoLightbox photo={selectedPhoto} onClose={() => setSelectedPhoto(null)} />
       <LetterDialog letter={selectedLetter} onClose={() => setSelectedLetter(null)} />
     </div>
+  ) : (
+    <PasswordGate
+      error={passwordError}
+      onSubmit={handlePasswordSubmit}
+      password={password}
+      setPassword={(value) => {
+        setPassword(value);
+        setPasswordError(false);
+      }}
+      setShowPassword={setShowPassword}
+      showPassword={showPassword}
+      unlocking={unlocking}
+    />
+  );
+
+  return (
+    <>
+      {story}
+      <MusicPlayer
+        audioRef={audioRef}
+        available={musicAvailable}
+        muted={musicMuted}
+        onAvailableChange={setMusicAvailable}
+        onMutedChange={setMusicMuted}
+        onPlayingChange={setMusicPlaying}
+        playing={musicPlaying}
+        unlocked={unlocked}
+      />
+    </>
   );
 }
 
