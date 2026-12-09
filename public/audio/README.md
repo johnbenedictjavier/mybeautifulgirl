@@ -1,7 +1,8 @@
-Add the licensed MP3 file here with this exact filename:
+The playlist uses these licensed MP3 files:
 
 `love-is-a-stillness.mp3`
+`pastlife.mp3`
 
-The website will start it after the password is successfully entered and will
-show play and mute controls. The current deployment intentionally does not
-include an audio file because the MP3 upload was not available in the workspace.
+The website starts with Love Is a Stillness after the password is successfully
+entered, advances to Pastlife when it ends, then loops back to the first song.
+Play and mute controls are available in the lower-right music player.

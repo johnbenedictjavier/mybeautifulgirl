@@ -8,7 +8,25 @@ import {
 } from 'react';
 
 const PASSWORD = '07230201';
-const MUSIC_SRC = '/audio/love-is-a-stillness.mp3';
+
+type MusicTrack = {
+  src: string;
+  title: string;
+  artist: string;
+};
+
+const musicTracks: MusicTrack[] = [
+  {
+    src: '/audio/love-is-a-stillness.mp3',
+    title: 'Love Is a Stillness',
+    artist: 'Sam Smith',
+  },
+  {
+    src: '/audio/pastlife.mp3',
+    title: 'Pastlife',
+    artist: 'for Rose',
+  },
+];
 
 type Photo = {
   src: string;
@@ -326,6 +344,29 @@ function MusicPlayer({
   onPlayingChange: (playing: boolean) => void;
   onMutedChange: (muted: boolean) => void;
 }) {
+  const [trackIndex, setTrackIndex] = useState(0);
+  const [resumeAfterTrackChange, setResumeAfterTrackChange] = useState(false);
+  const currentTrack = musicTracks[trackIndex];
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || !resumeAfterTrackChange) return undefined;
+
+    let resumed = false;
+    const resume = () => {
+      if (resumed) return;
+      resumed = true;
+      audio.currentTime = 0;
+      void audio.play().catch(() => onPlayingChange(false));
+      setResumeAfterTrackChange(false);
+    };
+
+    audio.addEventListener('canplay', resume, { once: true });
+    audio.load();
+    if (audio.readyState >= 2) resume();
+    return () => audio.removeEventListener('canplay', resume);
+  }, [audioRef, onPlayingChange, resumeAfterTrackChange, trackIndex]);
+
   const togglePlayback = () => {
     const audio = audioRef.current;
     if (!audio || !available) return;
@@ -345,14 +386,19 @@ function MusicPlayer({
     onMutedChange(nextMuted);
   };
 
+  const handleTrackEnded = () => {
+    setTrackIndex((currentIndex) => (currentIndex + 1) % musicTracks.length);
+    setResumeAfterTrackChange(true);
+  };
+
   return (
     <>
       <audio
         ref={audioRef}
-        loop
         preload="auto"
-        src={MUSIC_SRC}
+        src={currentTrack.src}
         onCanPlay={() => onAvailableChange(true)}
+        onEnded={handleTrackEnded}
         onError={() => {
           onAvailableChange(false);
           onPlayingChange(false);
@@ -369,8 +415,12 @@ function MusicPlayer({
             <span className="music-player__eyebrow">
               {available ? 'now playing' : 'music waiting'}
             </span>
-            <strong>{available ? 'Love Is a Stillness' : 'add the song file'}</strong>
-            <small>{available ? 'Sam Smith · for Rose' : 'public/audio/love-is-a-stillness.mp3'}</small>
+            <strong>{available ? currentTrack.title : 'add the song files'}</strong>
+            <small>
+              {available
+                ? `${currentTrack.artist} · track ${trackIndex + 1} of ${musicTracks.length}`
+                : 'public/audio/love-is-a-stillness.mp3 + pastlife.mp3'}
+            </small>
           </div>
           {available ? (
             <>
