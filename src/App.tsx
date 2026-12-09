@@ -147,7 +147,7 @@ type Favorite = {
   kicker: string;
   title: string;
   note: string;
-  symbol: string;
+  illustration: 'sun' | 'ice-cream' | 'places' | 'rides' | 'snacks' | 'tea';
   className: string;
 };
 
@@ -156,42 +156,42 @@ const favorites: Favorite[] = [
     kicker: 'favorite color',
     title: 'sunny yellow',
     note: 'a little bit of sunshine, just like you',
-    symbol: '✦',
+    illustration: 'sun',
     className: 'favorite-card--yellow',
   },
   {
     kicker: 'favorite ice cream',
     title: 'avocado / cookies & cream',
     note: 'two perfect kinds of sweet',
-    symbol: '◒',
+    illustration: 'ice-cream',
     className: 'favorite-card--ice-cream',
   },
   {
     kicker: 'favorite places',
     title: 'picnics + buildings',
     note: 'soft blankets and tall city stories',
-    symbol: '⌂',
+    illustration: 'places',
     className: 'favorite-card--places',
   },
   {
     kicker: 'favorite rides',
     title: 'pastel Jimny / Raptor',
     note: 'tiny adventure or big adventure',
-    symbol: 'J',
+    illustration: 'rides',
     className: 'favorite-card--rides',
   },
   {
     kicker: 'favorite merienda',
     title: 'shawarma / quesadilla',
     note: 'the answer is always something delicious',
-    symbol: '＋',
+    illustration: 'snacks',
     className: 'favorite-card--snacks',
   },
   {
     kicker: 'favorite milk tea',
     title: 'wintermelon',
     note: 'one sweet little sip at a time',
-    symbol: '◌',
+    illustration: 'tea',
     className: 'favorite-card--tea',
   },
 ];
@@ -223,6 +223,93 @@ function ArrowIcon() {
   return (
     <svg aria-hidden="true" className="arrow-icon" viewBox="0 0 24 24" fill="none">
       <path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function FavoriteIllustration({
+  type,
+  title,
+}: {
+  type: Favorite['illustration'];
+  title: string;
+}) {
+  return (
+    <svg
+      aria-label={title}
+      className={`favorite-illustration favorite-illustration--${type}`}
+      role="img"
+      viewBox="0 0 100 100"
+    >
+      {type === 'sun' && (
+        <>
+          <circle cx="50" cy="49" r="19" fill="currentColor" opacity="0.9" />
+          <path
+            d="M50 12v13M50 73v13M13 49h13M74 49h13M24 23l9 9M67 66l9 9M76 23l-9 9M33 66l-9 9"
+            fill="none"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="5"
+          />
+          <circle cx="44" cy="44" r="2.2" fill="var(--cream)" />
+          <path d="M42 55c5 4 11 4 16-1" fill="none" stroke="var(--cream)" strokeLinecap="round" strokeWidth="2.5" />
+        </>
+      )}
+      {type === 'ice-cream' && (
+        <>
+          <path d="m37 57 13 31 13-31Z" fill="var(--sun-deep)" opacity="0.9" />
+          <path d="M39 64h22M43 74h13" fill="none" stroke="var(--cream)" strokeWidth="2" opacity="0.7" />
+          <circle cx="41" cy="48" r="15" fill="var(--avocado)" />
+          <circle cx="59" cy="48" r="15" fill="var(--cookie)" />
+          <circle cx="36" cy="44" r="2" fill="var(--cream)" opacity="0.75" />
+          <circle cx="63" cy="44" r="2" fill="var(--sun-deep)" opacity="0.6" />
+          <circle cx="56" cy="53" r="1.8" fill="var(--sun-deep)" opacity="0.6" />
+        </>
+      )}
+      {type === 'places' && (
+        <>
+          <path d="M12 76h76" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="3" opacity="0.55" />
+          <path d="M16 76V47h14v29M31 76V33h13v43M45 76V53h12v23M58 76V23h13v53M71 76V42h13v34" fill="currentColor" opacity="0.74" />
+          <path d="M22 87h56L67 71H34Z" fill="var(--peach)" opacity="0.95" />
+          <path d="M25 84h50M31 78l38 9M69 78 31 88" fill="none" stroke="currentColor" strokeWidth="1.8" opacity="0.6" />
+          <path d="M17 34c9-9 18-9 27 0M58 15c8-7 16-7 25 0" fill="none" stroke="var(--peach)" strokeLinecap="round" strokeWidth="2.5" />
+        </>
+      )}
+      {type === 'rides' && (
+        <>
+          <path d="M18 61h64l-5-17a7 7 0 0 0-7-5H35a8 8 0 0 0-7 5Z" fill="var(--peach)" />
+          <path d="M32 42h34l5 12H26Z" fill="var(--cream)" opacity="0.8" />
+          <path d="M14 59h72v13H14Z" fill="currentColor" opacity="0.86" />
+          <circle cx="28" cy="73" r="8" fill="var(--plum)" />
+          <circle cx="72" cy="73" r="8" fill="var(--plum)" />
+          <circle cx="28" cy="73" r="3" fill="var(--sun)" />
+          <circle cx="72" cy="73" r="3" fill="var(--sun)" />
+          <path d="M18 62h9M73 62h9" stroke="var(--sun)" strokeLinecap="round" strokeWidth="3" />
+          <path d="M41 47h15" stroke="var(--plum)" strokeLinecap="round" strokeWidth="2" opacity="0.45" />
+        </>
+      )}
+      {type === 'snacks' && (
+        <>
+          <path d="m17 65 40-28 25 20-40 28Z" fill="var(--sun)" />
+          <path d="m20 65 38-25 20 16-38 25Z" fill="var(--peach)" opacity="0.7" />
+          <path d="M59 42c8 5 15 10 21 17" fill="none" stroke="var(--wine)" strokeLinecap="round" strokeWidth="3" opacity="0.55" />
+          <path d="M18 35c15 2 28 8 38 18l-14 11c-8-9-16-15-28-17Z" fill="var(--cream)" />
+          <path d="M20 40c12 2 20 7 29 14M26 35l-8 21M35 39l-8 21" fill="none" stroke="var(--wine)" strokeWidth="2" opacity="0.45" />
+          <circle cx="68" cy="31" r="4" fill="var(--avocado)" />
+        </>
+      )}
+      {type === 'tea' && (
+        <>
+          <path d="M37 17h29l-5 70H42Z" fill="var(--peach)" opacity="0.92" />
+          <path d="M36 27h31v7H36Z" fill="var(--cream)" opacity="0.9" />
+          <path d="m55 27 8-17" fill="none" stroke="var(--wine)" strokeLinecap="round" strokeWidth="3" />
+          <path d="M32 37h39" stroke="var(--mint)" strokeWidth="3" />
+          <circle cx="45" cy="75" r="3" fill="var(--wine)" opacity="0.65" />
+          <circle cx="55" cy="79" r="3" fill="var(--wine)" opacity="0.65" />
+          <circle cx="62" cy="70" r="3" fill="var(--wine)" opacity="0.65" />
+          <path d="M42 17c4-5 14-5 20 0" fill="none" stroke="var(--cream)" strokeLinecap="round" strokeWidth="2" opacity="0.8" />
+        </>
+      )}
     </svg>
   );
 }
@@ -497,7 +584,7 @@ function HeroSection() {
 
       <div className="hero-section__content page-shell">
         <p className="eyebrow eyebrow--light hero-eyebrow">
-          an invitation in five chapters
+          an invitation in four chapters
         </p>
         <div className="hero-title">
           <p className="hero-title__script">for the one</p>
@@ -597,8 +684,8 @@ function FavoritesRibbon() {
       <div className="favorite-cards">
         {favorites.map((favorite) => (
           <article className={`favorite-card ${favorite.className}`} key={favorite.kicker}>
-            <div className="favorite-card__visual" aria-hidden="true">
-              <span>{favorite.symbol}</span>
+            <div className="favorite-card__visual">
+              <FavoriteIllustration type={favorite.illustration} title={favorite.title} />
             </div>
             <p>{favorite.kicker}</p>
             <h4>{favorite.title}</h4>
@@ -820,11 +907,11 @@ function InvitationSection() {
               <span>♡</span>
             </div>
             <p className="eyebrow">the part where I ask</p>
-            <h2>Will you be<br /><em>my date?</em></h2>
+            <h2>Can we<br /><em>gala sa December 20?</em></h2>
             <p className="question-card__date">Sunday · December 20, 2026</p>
             <p className="question-card__copy">
-              I promise good conversation, something sweet, and a day worth
-              remembering. So… what do you say?
+              Everywhere you want, everywhere we eat. I promise good
+              conversation, something sweet, and a day worth remembering.
             </p>
 
             <div className="decision-stage">

@@ -1066,6 +1066,14 @@ button {
   opacity: 0.55;
 }
 
+.favorite-illustration {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
 .favorite-card p {
   position: relative;
   z-index: 1;
