@@ -1,0 +1,25 @@
+{
+  "name": "For My Favorite Person",
+  "short_name": "For Rose",
+  "description": "A little love story for December 10, 2026.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#24131f",
+  "theme_color": "#24131f",
+  "icons": [
+    {
+      "src": "/icons/rose-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/rose-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,5 +1,4 @@
 import {
-  type CSSProperties,
   type FormEvent,
   type RefObject,
   useEffect,
@@ -8,6 +7,9 @@ import {
 } from 'react';
 
 const PASSWORD = '07230201';
+const DISPLAY_DATE = 'DECEMBER 10, 2026';
+const SHORT_DATE = '10 · 12 · 26';
+const FOOTER_DATE = '10.12.26';
 
 type MusicTrack = {
   src: string;
@@ -24,6 +26,16 @@ const musicTracks: MusicTrack[] = [
   {
     src: '/audio/pastlife.mp3',
     title: 'Pastlife',
+    artist: 'for Rose',
+  },
+  {
+    src: '/audio/superhuman.mp3',
+    title: 'Superhuman',
+    artist: 'for Rose',
+  },
+  {
+    src: '/audio/be-my-lady.mp3',
+    title: 'Be My Lady',
     artist: 'for Rose',
   },
 ];
@@ -149,6 +161,7 @@ type Favorite = {
   note: string;
   illustration: 'sun' | 'ice-cream' | 'places' | 'rides' | 'snacks' | 'tea';
   className: string;
+  images: string[];
 };
 
 const favorites: Favorite[] = [
@@ -158,6 +171,7 @@ const favorites: Favorite[] = [
     note: 'a little bit of sunshine, just like you',
     illustration: 'sun',
     className: 'favorite-card--yellow',
+    images: ['/fav/sunny-yellow.jpg'],
   },
   {
     kicker: 'favorite ice cream',
@@ -165,6 +179,7 @@ const favorites: Favorite[] = [
     note: 'two perfect kinds of sweet',
     illustration: 'ice-cream',
     className: 'favorite-card--ice-cream',
+    images: ['/fav/avocado-ice-cream.jpg', '/fav/cookies-and-cream-ice-cream.jpg'],
   },
   {
     kicker: 'favorite places',
@@ -172,6 +187,7 @@ const favorites: Favorite[] = [
     note: 'soft blankets and tall city stories',
     illustration: 'places',
     className: 'favorite-card--places',
+    images: ['/fav/picnics.jpg', '/fav/buildings.jpg'],
   },
   {
     kicker: 'favorite rides',
@@ -179,6 +195,7 @@ const favorites: Favorite[] = [
     note: 'tiny adventure or big adventure',
     illustration: 'rides',
     className: 'favorite-card--rides',
+    images: ['/fav/pastel-pink-jimny.jpg', '/fav/pastel-yellow-jimny.jpg'],
   },
   {
     kicker: 'favorite merienda',
@@ -186,6 +203,7 @@ const favorites: Favorite[] = [
     note: 'the answer is always something delicious',
     illustration: 'snacks',
     className: 'favorite-card--snacks',
+    images: ['/fav/shawarma-wrap.jpg', '/fav/quesadilla.jpg'],
   },
   {
     kicker: 'favorite milk tea',
@@ -193,6 +211,7 @@ const favorites: Favorite[] = [
     note: 'one sweet little sip at a time',
     illustration: 'tea',
     className: 'favorite-card--tea',
+    images: ['/fav/wintermelon-milktea.jpg'],
   },
 ];
 
@@ -201,7 +220,6 @@ const navItems = [
   { id: 'memories', label: 'Memories' },
   { id: 'letters', label: 'Letters' },
   { id: 'film', label: 'Our film' },
-  { id: 'question', label: 'The question' },
 ];
 
 function HeartIcon({ filled = false }: { filled?: boolean }) {
@@ -403,7 +421,7 @@ function PasswordGate({
         </form>
       </section>
 
-      <p className="password-gate__footer">made with a little bit of courage · 20.12.26</p>
+      <p className="password-gate__footer">made with a little bit of courage · {FOOTER_DATE}</p>
       <div className="unlock-bloom" aria-hidden="true">
         <div className="unlock-bloom__ring" />
         <HeartIcon filled />
@@ -506,7 +524,7 @@ function MusicPlayer({
             <small>
               {available
                 ? `${currentTrack.artist} · track ${trackIndex + 1} of ${musicTracks.length}`
-                : 'public/audio/love-is-a-stillness.mp3 + pastlife.mp3'}
+                : 'public/audio playlist files'}
             </small>
           </div>
           {available ? (
@@ -541,7 +559,9 @@ function SiteNavigation({ activeSection }: { activeSection: string }) {
   return (
     <header className="site-navigation">
       <a className="site-logo" href="#top" aria-label="Back to the beginning">
-        <span className="site-logo__mark">♡</span>
+        <span className="site-logo__mark">
+          <img src="/pics/rose.jpg" alt="" />
+        </span>
         <span>for my favorite person</span>
       </a>
       <nav aria-label="Story sections">
@@ -556,7 +576,7 @@ function SiteNavigation({ activeSection }: { activeSection: string }) {
           </a>
         ))}
       </nav>
-      <span className="site-date">20 · 12 · 26</span>
+      <span className="site-date">{SHORT_DATE}</span>
     </header>
   );
 }
@@ -592,7 +612,7 @@ function HeroSection() {
         </div>
         <div className="hero-section__bottom">
           <div>
-            <span className="date-stamp">DECEMBER 20, 2026</span>
+            <span className="date-stamp">{DISPLAY_DATE}</span>
             <p className="hero-section__note">
               There is something I have been wanting to ask you.
             </p>
@@ -672,6 +692,8 @@ function MemoriesSection({
 }
 
 function FavoritesRibbon() {
+  const marqueeImages = favorites.flatMap((favorite) => favorite.images);
+
   return (
     <div className="favorites-ribbon">
       <div className="favorites-ribbon__heading">
@@ -684,14 +706,25 @@ function FavoritesRibbon() {
       <div className="favorite-cards">
         {favorites.map((favorite) => (
           <article className={`favorite-card ${favorite.className}`} key={favorite.kicker}>
-            <div className="favorite-card__visual">
-              <FavoriteIllustration type={favorite.illustration} title={favorite.title} />
+            <div className="favorite-card__visual" aria-hidden="true">
+              {favorite.images.map((image) => (
+                <img key={image} src={image} alt="" loading="lazy" />
+              ))}
             </div>
             <p>{favorite.kicker}</p>
             <h4>{favorite.title}</h4>
             <span>{favorite.note}</span>
           </article>
         ))}
+      </div>
+      <div className="favorites-ribbon__marquee" aria-hidden="true">
+        <div className="favorites-ribbon__marquee-track">
+          {[...marqueeImages, ...marqueeImages].map((image, index) => (
+            <span className="favorites-ribbon__marquee-item" key={`${image}-${index}`}>
+              <img src={image} alt="" loading="lazy" />
+            </span>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -840,142 +873,6 @@ function ScrollVideoSection() {
             </span>
             <span className="video-progress__value">{Math.round(progress * 100)}%</span>
           </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function InvitationSection() {
-  const [accepted, setAccepted] = useState(false);
-  const [noClickCount, setNoClickCount] = useState(0);
-  const [noMoving, setNoMoving] = useState(false);
-  const [noGone, setNoGone] = useState(false);
-  const [noPosition, setNoPosition] = useState({ x: 72, y: 50 });
-
-  const moveNoButton = () => {
-    const nextClickCount = noClickCount + 1;
-    setNoMoving(true);
-
-    window.setTimeout(() => {
-      setNoClickCount(nextClickCount);
-      if (nextClickCount >= 5) {
-        setNoGone(true);
-      } else {
-        setNoPosition({
-          x: 18 + Math.random() * 64,
-          y: 25 + Math.random() * 50,
-        });
-      }
-      setNoMoving(false);
-    }, 360);
-  };
-
-  const noScale = Math.max(0.48, 1 - noClickCount * 0.12);
-  const noButtonStyle =
-    noClickCount > 0
-      ? ({
-          left: `${noPosition.x}%`,
-          top: `${noPosition.y}%`,
-          '--button-scale': noScale,
-        } as CSSProperties)
-      : undefined;
-
-  return (
-    <section className={`invitation-section story-section ${accepted ? 'is-accepted' : ''}`} id="question">
-      <div className="invitation-section__glow invitation-section__glow--one" aria-hidden="true" />
-      <div className="invitation-section__glow invitation-section__glow--two" aria-hidden="true" />
-      <div className="invitation-hearts" aria-hidden="true">
-        <span>♡</span>
-        <span>✦</span>
-        <span>♡</span>
-        <span>✦</span>
-        <span>♡</span>
-      </div>
-
-      <div className="page-shell invitation-section__inner">
-        <div className="invitation-section__topline">
-          <span>chapter four · the question</span>
-          <span>20 / 12 / 2026</span>
-        </div>
-
-        {!accepted ? (
-          <div className="question-card">
-            <div className="question-card__ornament" aria-hidden="true">
-              <span>♡</span>
-              <span>♡</span>
-              <span>♡</span>
-            </div>
-            <p className="eyebrow">the part where I ask</p>
-            <h2>Can we<br /><em>gala sa December 20?</em></h2>
-            <p className="question-card__date">Sunday · December 20, 2026</p>
-            <p className="question-card__copy">
-              Everywhere you want, everywhere we eat. I promise good
-              conversation, something sweet, and a day worth remembering.
-            </p>
-
-            <div className="decision-stage">
-              <button className="yes-button" type="button" onClick={() => setAccepted(true)}>
-                <span>Yes, absolutely</span>
-                <HeartIcon filled />
-              </button>
-              {!noGone && (
-                <button
-                  className={`no-button ${noClickCount > 0 ? 'no-button--fleeing' : ''} ${noMoving ? 'is-moving' : ''}`}
-                  style={noButtonStyle}
-                  type="button"
-                  onClick={moveNoButton}
-                >
-                  <span>No, not yet</span>
-                </button>
-              )}
-            </div>
-            <p className="decision-hint" aria-live="polite">
-              {noGone
-                ? 'That option has gone shy. ♡'
-                : noClickCount > 0
-                  ? `That button is getting smaller… (${5 - noClickCount} tries left)`
-                  : 'There is really only one right answer.'}
-            </p>
-          </div>
-        ) : (
-          <div className="answer-card">
-            <div className="answer-card__sparkle" aria-hidden="true">✦</div>
-            <div className="answer-card__heart">
-              <HeartIcon filled />
-            </div>
-            <p className="eyebrow">chapter five · our yes</p>
-            <h2>It&apos;s a<br /><em>date.</em></h2>
-            <p className="answer-card__copy">
-              December 20 is officially ours. I cannot wait to spend it with you.
-            </p>
-            <div className="answer-card__date">
-              <span>save the date</span>
-              <strong>20.12.26</strong>
-            </div>
-            <div className="answer-card__confetti" aria-hidden="true">
-              {Array.from({ length: 18 }, (_, index) => (
-                <span
-                  key={index}
-                  style={
-                    {
-                      '--angle': `${index * 25}deg`,
-                      '--x': `${(index - 9) * 27}px`,
-                      '--y': `${((index % 5) - 2) * 43}px`,
-                    } as CSSProperties
-                  }
-                >
-                  {index % 3 === 0 ? '♡' : index % 3 === 1 ? '✦' : '·'}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <div className="invitation-section__footer">
-          <HeartIcon />
-          <span>made for you, with all my heart</span>
-          <HeartIcon />
         </div>
       </div>
     </section>
@@ -1141,7 +1038,6 @@ function App() {
         <MemoriesSection onPhotoOpen={setSelectedPhoto} />
         <LettersSection onLetterOpen={setSelectedLetter} />
         <ScrollVideoSection />
-        <InvitationSection />
       </main>
       <PhotoLightbox photo={selectedPhoto} onClose={() => setSelectedPhoto(null)} />
       <LetterDialog letter={selectedLetter} onClose={() => setSelectedLetter(null)} />
